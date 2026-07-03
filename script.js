@@ -942,11 +942,15 @@ renderFAQ();
 
 if(user){
 
+// Desktop Menu
 document.getElementById("loginLink").classList.add("hidden");
-
 document.getElementById("signupLink").classList.add("hidden");
-
 document.getElementById("logoutLink").classList.remove("hidden");
+
+// Mobile Menu
+document.getElementById("mobileLogin").classList.add("hidden");
+document.getElementById("mobileSignup").classList.add("hidden");
+document.getElementById("mobileLogout").classList.remove("hidden");
 
 }
 
@@ -1093,5 +1097,12 @@ showPopup(
 "index.html"
 );
 
-}
+document.getElementById("loginLink").classList.remove("hidden");
+document.getElementById("signupLink").classList.remove("hidden");
+document.getElementById("logoutLink").classList.add("hidden");
 
+document.getElementById("mobileLogin").classList.remove("hidden");
+document.getElementById("mobileSignup").classList.remove("hidden");
+document.getElementById("mobileLogout").classList.add("hidden");
+
+}
