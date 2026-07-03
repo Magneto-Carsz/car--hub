@@ -107,26 +107,40 @@ onclick="showWishlist()"></i>
 
 <div id="mobileMenu" class="hidden">
 
-<a href="login.html"
+<a
+id="mobileLogin"
+href="login.html"
 class="block px-6 py-4 border-b">
 Login
 </a>
 
-<a href="signup.html"
+<a
+id="mobileSignup"
+href="signup.html"
 class="block px-6 py-4 border-b">
 Signup
 </a>
 
-  <a href="#"
+<a
+id="mobileLogout"
+href="#"
+onclick="logoutUser()"
+class="hidden block px-6 py-4 border-b">
+Logout
+</a>
+
+<a
+href="#"
 onclick="checkSellCar()"
 class="block px-6 py-4 border-b">
 Sell a Car
 </a>
-  
-  <a href="contact.html"
-  class="block px-6 py-4">
-  Contact Us
-  </a>
+
+<a
+href="contact.html"
+class="block px-6 py-4">
+Contact Us
+</a>
 
 </div>
 
