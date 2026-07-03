@@ -605,3 +605,37 @@ transform:scale(1.2);
 .signup-container{
 position:relative;
 }
+
+
+/* ===== Sell Car Background ===== */
+
+.sell-bg-video{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+    filter:blur(10px) brightness(.45);
+    transform:scale(1.1);
+}
+
+.sell-overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.35);
+    z-index:-1;
+}
+
+body{
+    min-height:100vh;
+}
+
+.max-w-6xl{
+    position:relative;
+    z-index:2;
+}
