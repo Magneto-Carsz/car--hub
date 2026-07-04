@@ -967,17 +967,22 @@ openCarModal(parseInt(carId));
 }
 
 // Welcome Popup
-if (!localStorage.getItem("welcomeShown")) {
+window.addEventListener("load", function () {
+
+    const popup = document.getElementById("welcomePopup");
+
+    if (!popup) return;
+
+    if (localStorage.getItem("welcomeShown")) return;
 
     setTimeout(function () {
 
-        document.getElementById("welcomePopup").classList.remove("hidden");
+        popup.classList.remove("hidden");
 
     }, 5000);
 
-}
+});
      
-};
 function toggleMenu(){
 
 document
@@ -985,11 +990,11 @@ document
 .classList.toggle("hidden");
 
 }
-function closePopup(){
+function closePopup() {
 
-document.getElementById("welcomePopup").classList.add("hidden");
+    document.getElementById("welcomePopup").classList.add("hidden");
 
-localStorage.setItem("welcomeShown","yes");
+    localStorage.setItem("welcomeShown", "yes");
 
 }
 
