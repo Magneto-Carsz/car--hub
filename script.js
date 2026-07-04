@@ -969,17 +969,15 @@ openCarModal(parseInt(carId));
 // Welcome Popup
 if(localStorage.getItem("welcomeShown")){
 
-document.getElementById("welcomePopup").style.display="none";
+document.getElementById("welcomePopup").style.display = "none";
 
 }else{
 
-document.getElementById("welcomePopup").style.display="none";
+setTimeout(function(){
 
-setTimeout(()=>{
+document.getElementById("welcomePopup").style.display = "flex";
 
-document.getElementById("welcomePopup").style.display="flex";
-
-},4000);
+},5000);
 
 }
 
