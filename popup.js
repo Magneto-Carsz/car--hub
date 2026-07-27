@@ -19,7 +19,7 @@ background:rgba(0,0,0,.6);
 display:flex;
 justify-content:center;
 align-items:center;
-z-index:999999;
+z-index:9999999999;
 ">
 
 <div style="
@@ -96,7 +96,7 @@ function closePopup(redirect){
 document.getElementById("customPopup").remove();
 
 if(redirect){
-window.location = redirect;
+window.location.href = redirect;
 }
 
 }
