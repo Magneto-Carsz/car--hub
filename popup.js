@@ -1,119 +1,85 @@
 function showPopup(title, message, redirect = null) {
 
-let oldPopup = document.getElementById("customPopup");
+    const oldPopup = document.getElementById("customPopup");
+    if (oldPopup) oldPopup.remove();
 
-if (oldPopup) oldPopup.remove();
+    const popup = document.createElement("div");
+    popup.id = "customPopup";
 
-const popup = document.createElement("div");
+    popup.style.cssText = `
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 99999999999;
+    `;
 
-popup.id = "customPopup";
-  popup.style.position = "fixed";
-popup.style.top = "0";
-popup.style.left = "0";
-popup.style.width = "100%";
-popup.style.height = "100%";
-popup.style.zIndex = "99999999999";
-popup.style.pointerEvents = "auto";
+    popup.innerHTML = `
+        <div style="
+            background:#fff;
+            width:420px;
+            max-width:90%;
+            border-radius:25px;
+            padding:35px;
+            text-align:center;
+            box-shadow:0 15px 40px rgba(0,0,0,.3);
+            position:relative;
+        ">
 
-popup.innerHTML = `
-<div style="
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-background:rgba(0,0,0,.6);
-display:flex;
-justify-content:center;
-align-items:center;
-z-index:9999999999;
-">
+            <span id="popupClose"
+                style="
+                position:absolute;
+                top:10px;
+                right:20px;
+                font-size:35px;
+                cursor:pointer;
+                ">&times;</span>
 
-<div style="
-background:#fff;
-width:420px;
-max-width:90%;
-border-radius:25px;
-padding:35px;
-text-align:center;
-box-shadow:0 15px 40px rgba(0,0,0,.3);
-position:relative;
-animation:popup .3s ease;
-">
+            <h2 style="
+                font-size:38px;
+                font-weight:bold;
+                margin-bottom:20px;
+            ">
+                ${title}
+            </h2>
 
-<span
-id="popupClose"
-style="
-position:absolute;
-right:20px;
-top:10px;
-font-size:35px;
-cursor:pointer;
-">
-&times;
-</span>
+            <p style="
+                font-size:20px;
+                margin-bottom:30px;
+            ">
+                ${message}
+            </p>
 
-<h2 style="
-font-size:38px;
-font-weight:bold;
-margin-bottom:20px;
-">
-${title}
-</h2>
+            <button id="popupOk"
+                style="
+                background:#dc2626;
+                color:white;
+                border:none;
+                padding:12px 40px;
+                border-radius:12px;
+                font-size:18px;
+                cursor:pointer;
+                ">
+                OK
+            </button>
 
-<p style="
-font-size:20px;
-margin-bottom:30px;
-">
-${message}
-</p>
+        </div>
+    `;
 
-<button
-id="popupOk"
-style="
-background:#dc2626;
-color:white;
-border:none;
-padding:12px 40px;
-border-radius:12px;
-font-size:18px;
-cursor:pointer;
-">
-OK
-</button>
+    document.body.appendChild(popup);
 
-</div>
+    popup.querySelector("#popupClose").addEventListener("click", () => {
+        popup.remove();
+        if (redirect) window.location.href = redirect;
+    });
 
-</div>
-`;
-
-document.body.appendChild(popup);
-
-popup.addEventListener("click", function(e){
-    if(e.target === popup){
-        closePopup(redirect);
-    }
-});  
-  
-  document.getElementById("popupClose").onclick = function () {
-    closePopup(redirect);
-};
-
-document.getElementById("popupOk").onclick = function () {
-    closePopup(redirect);
-};
+    popup.querySelector("#popupOk").addEventListener("click", () => {
+        popup.remove();
+        if (redirect) window.location.href = redirect;
+    });
 
 }
 
-function closePopup(redirect){
-
-const popup = document.getElementById("customPopup");
-
-if(popup){
-    popup.remove();
-}
-
-if(redirect){
-    window.location.href = redirect;
-}
-}
+window.showPopup = showPopup;
