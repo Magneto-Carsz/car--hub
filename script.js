@@ -976,6 +976,19 @@ document.getElementById('cars-section')
 renderCars();
 renderFAQ();
      const user = localStorage.getItem("loggedInUser");
+     if (!user) {
+
+    setTimeout(() => {
+
+        document.getElementById("welcomePopup").style.display = "flex";
+
+    }, 4000);
+
+} else {
+
+    document.getElementById("welcomePopup").style.display = "none";
+
+}
 
 if(user){
 
@@ -1003,20 +1016,7 @@ openCarModal(parseInt(carId));
 
 }
 
-// Welcome Popup
-if(localStorage.getItem("welcomeShown")){
 
-document.getElementById("welcomePopup").style.display = "none";
-
-}else{
-
-setTimeout(function(){
-
-document.getElementById("welcomePopup").style.display = "flex";
-
-},5000);
-
-}
 
 };
 function toggleMenu(){
