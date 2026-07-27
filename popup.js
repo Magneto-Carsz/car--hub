@@ -107,10 +107,13 @@ document.getElementById("popupOk").onclick = function () {
 
 function closePopup(redirect){
 
-document.getElementById("customPopup").remove();
+const popup = document.getElementById("customPopup");
 
-if(redirect){
-window.location.href = redirect;
+if(popup){
+    popup.remove();
 }
 
+if(redirect){
+    window.location.href = redirect;
+}
 }
