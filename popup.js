@@ -7,6 +7,13 @@ if (oldPopup) oldPopup.remove();
 const popup = document.createElement("div");
 
 popup.id = "customPopup";
+  popup.style.position = "fixed";
+popup.style.top = "0";
+popup.style.left = "0";
+popup.style.width = "100%";
+popup.style.height = "100%";
+popup.style.zIndex = "99999999999";
+popup.style.pointerEvents = "auto";
 
 popup.innerHTML = `
 <div style="
@@ -81,6 +88,13 @@ OK
 `;
 
 document.body.appendChild(popup);
+
+popup.addEventListener("click", function(e){
+    if(e.target === popup){
+        closePopup(redirect);
+    }
+});  
+  
   document.getElementById("popupClose").onclick = function () {
     closePopup(redirect);
 };
