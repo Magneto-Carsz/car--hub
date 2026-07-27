@@ -46,10 +46,13 @@ showPopup(
 "Magneto Carsz",
 "Review Added Successfully!"
 );
-document.getElementById("reviewName").value="";
-document.getElementById("reviewText").value="";
 
-loadReviews();
+document.getElementById("reviewName").value = "";
+document.getElementById("reviewText").value = "";
+
+setTimeout(() => {
+    loadReviews();
+}, 300);
 };
 
 async function loadReviews(){
