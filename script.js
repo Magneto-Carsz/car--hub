@@ -649,8 +649,45 @@ if (type === 'loan') {
     }
 
     function callNow() { window.location.href = "tel:+919328216168"; }
-    function bookNow() { alert("✅ Booking request received!"); }
-    function handleForm(e) { e.preventDefault(); alert("✅ Thank you!"); e.target.reset(); }
+function bookNow() {
+
+    if (!currentCar) {
+        showPopup("Magneto Carsz", "Please select a car first.");
+        return;
+    }
+
+    const phone = "919328216168";
+
+    const message = `🚗 *Car Booking Request*
+
+Hello Magneto Carsz,
+
+I want to book this car.
+
+━━━━━━━━━━━━━━
+🚘 Car Name: ${currentCar.name}
+💰 Price: ${currentCar.price}
+⛽ Fuel: ${currentCar.fuel}
+⚙️ Transmission: ${currentCar.trans}
+📅 Make Year: ${currentCar.makeYear}
+📝 Registration: ${currentCar.registrationYear}
+👤 Owner: ${currentCar.ownership}
+🛣️ Driven: ${currentCar.driven}
+📍 RTO: ${currentCar.rto}
+🛡️ Insurance: ${currentCar.insurance}
+🎨 Color: ${currentCar.color}
+━━━━━━━━━━━━━━
+
+Please contact me regarding this booking.
+
+Thank You.`;
+
+    window.open(
+        `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
+        "_blank"
+    );
+}
+function handleForm(e) { e.preventDefault(); alert("✅ Thank you!"); e.target.reset(); }
 
     const faqs = [
       {q: "How can I contact Magneto Carsz?", a: "Call us at +91 93282-16168 or WhatsApp anytime."},
